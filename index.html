@@ -1,0 +1,143 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alien Immigration Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #1a1a1a; /* dark background */
+      background-image: url('https://img.pikbest.com/png-images/20240503/spirited-mothers-day-holiday-wishes-222024-png-images-png_10537180.png!w700wp');
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-size: cover; /* fill screen */
+      background-attachment: fixed;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    form {
+      background-color: rgba(0, 0, 0, 0.7); /* dark semi-transparent */
+      padding: 30px;
+      border-radius: 15px;
+      width: 360px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.9);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #00ffdd;
+    }
+
+    label { font-weight: bold; display: block; margin-top: 15px; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 5px; border: none; border-radius: 6px; }
+    button { margin-top: 20px; padding: 12px; width: 100%; background: #00b09b; border: none; border-radius: 8px; color: white; font-weight: bold; cursor: pointer; }
+    button:hover { background: #007961; }
+    .error { color: #ff8080; font-size: 0.85rem; }
+    .success { color: #9aff9a; font-weight: bold; margin-top: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <form id="alienForm" novalidate>
+    <h2>🛸 Alien Immigration Portal</h2>
+    
+    <label>Planet Name:</label>
+    <input type="text" id="planet" placeholder="e.g. Mars2" required />
+    <div id="planet_err" class="error"></div>
+    
+    <label>Antenna Count:</label>
+    <input type="number" id="antenna" placeholder="Even numbers only" required />
+    <div id="antenna_err" class="error"></div>
+    
+    <label>Alien ID:</label>
+    <input type="text" id="alienId" placeholder="e.g. ABC-DE_1234@UFO" required />
+    <div id="alienId_err" class="error"></div>
+    
+    <label>Favorite Human Phrase (must include emoji):</label>
+    <input type="text" id="phrase" placeholder="e.g. Wow! 🤩" required />
+    <div id="phrase_err" class="error"></div>
+    
+    <label>Landing Date:</label>
+    <input type="date" id="landing" required />
+    <div id="landing_err" class="error"></div>
+    
+    <button type="submit">Register 👽</button>
+    <div id="form_success" class="success"></div>
+  </form>
+
+  <script>
+    // ✅ Function to properly check for emojis
+    function containsEmoji(text) {
+      return /(\p{Emoji_Presentation}|\p{Emoji}\uFE0F)/u.test(text);
+    }
+
+    const planetRegex = /(?=.*[aeiouAEIOU])(?=.*\d).+/;
+    const alienIdRegex = /^[A-Z]{3}-[A-Z]{2}_[0-9]{4}@UFO$/;
+
+    const form = document.getElementById('alienForm');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+
+      const planet = document.getElementById('planet');
+      const antenna = document.getElementById('antenna');
+      const alienId = document.getElementById('alienId');
+      const phrase = document.getElementById('phrase');
+      const landing = document.getElementById('landing');
+
+      document.querySelectorAll('.error').forEach(el => el.textContent = '');
+      document.getElementById('form_success').textContent = '';
+
+      // Planet validation
+      if (!planetRegex.test(planet.value)) {
+        document.getElementById('planet_err').textContent = "Planet must have at least one vowel and one digit.";
+        valid = false;
+      }
+
+      // Antenna validation
+      if (antenna.value === "" || antenna.value % 2 !== 0) {
+        document.getElementById('antenna_err').textContent = "Only even numbers allowed.";
+        valid = false;
+      }
+
+      // Alien ID validation
+      if (!alienIdRegex.test(alienId.value)) {
+        document.getElementById('alienId_err').textContent = "Format: ABC-DE_1234@UFO";
+        valid = false;
+      }
+
+      // Emoji validation
+      if (!containsEmoji(phrase.value)) {
+        document.getElementById('phrase_err').textContent = "Phrase must include at least one emoji.";
+        valid = false;
+      }
+
+      // Landing date validation
+      const today = new Date();
+      const pick = new Date(landing.value);
+      today.setHours(0,0,0,0);
+      if (pick < today) {
+        document.getElementById('landing_err').textContent = "Date cannot be in the past.";
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById('form_success').textContent = "✅ Alien registration successful!";
+        console.log({
+          planet: planet.value,
+          antenna: antenna.value,
+          alienId: alienId.value,
+          phrase: phrase.value,
+          landing: landing.value
+        });
+      }
+    });
+  </script>
+</body>
+</html>
